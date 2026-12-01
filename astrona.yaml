@@ -6,6 +6,7 @@
 training:
   id: ATS139
   title: 'Docker Fundamentals: Keeping Data'
+  maturity: alpha
   description: 'Intermediate course material for the Keeping Data domain of Docker Fundamentals: why container
     data disappears, named volumes, bind mounts, read-only mounts, and how to choose the right kind of
     mount.
@@ -69,6 +70,10 @@ modules:
     - Create and inspect a named volume
     - Keep data in a volume across the removal of a container
     - Mount a volume into a running container and remove an unused volume
+    tags:
+    - volumes
+    - storage
+    - persistence
     resources:
     - name: Volumes
       url: https://docs.docker.com/engine/storage/volumes/
@@ -111,6 +116,10 @@ modules:
     - Serve host files from a container with a bind mount
     - Make a bind mount read-only and check it with docker inspect
     - Bring a file from a container back to the host through a writable bind mount
+    tags:
+    - bind-mounts
+    - storage
+    - docker-cp
     resources:
     - name: Bind mounts
       url: https://docs.docker.com/engine/storage/bind-mounts/
