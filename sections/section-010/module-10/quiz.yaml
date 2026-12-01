@@ -1,0 +1,187 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats139-010-01
+course_id: ATS139
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: Keep Data In Named Volumes
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats139-010-01-q01
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why data written inside a container is lost when the container is removed.
+  source_readings:
+  - sections/section-010/module-10/course-010-why-container-data-disappears.md
+  prompt: A container writes /data.txt without any mount. You run docker rm on it and start a new container from the same image. Why is /data.txt missing?
+  options:
+  - id: a
+    text: Docker deletes every file in / when a container stops.
+    explanation: Stopping keeps the writable layer. Only removing the container deletes it.
+  - id: b
+    text: The image was changed by the first container.
+    explanation: Images are read-only. A container never changes its image.
+  - id: c
+    text: The new container needs docker start before files appear.
+    explanation: Starting does not bring back files from another container's layer.
+  - id: d
+    text: The file was in the removed container's writable layer, which was deleted with it.
+    explanation: Correct. Each container has its own writable layer, and docker rm deletes it.
+  correct_option: d
+  explanation: Files written outside a mount go into the container's own writable layer, which lives exactly as long as the container.
+- id: ats139-010-01-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Name the three kinds of mounts and where each keeps its data.
+  source_readings:
+  - sections/section-010/module-10/course-010-why-container-data-disappears.md
+  prompt: Which kind of mount keeps its data only in the host's memory?
+  options:
+  - id: a
+    text: A tmpfs mount.
+    explanation: Correct. A tmpfs mount never writes to disk, and its data is gone when the container stops.
+  - id: b
+    text: A named volume.
+    explanation: Volumes keep their data on disk in Docker's storage area.
+  - id: c
+    text: A bind mount.
+    explanation: A bind mount keeps data in a host folder on disk.
+  correct_option: a
+  explanation: Volumes live in Docker's storage area, bind mounts in a host folder you choose, and tmpfs mounts in memory.
+- id: ats139-010-01-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Inspect a named volume.
+  source_readings:
+  - sections/section-010/module-10/course-020-create-and-use-a-named-volume.md
+  prompt: Which field of docker volume inspect shows the folder on the host that holds the volume's data?
+  options:
+  - id: a
+    text: Mountpoint
+    explanation: Correct. With the local driver it is a folder under /var/lib/docker/volumes/.
+  - id: b
+    text: Driver
+    explanation: Driver names the volume driver, such as local.
+  - id: c
+    text: Scope
+    explanation: Scope says whether the volume is local or cluster-wide.
+  - id: d
+    text: Options
+    explanation: Options holds driver options, which are empty for a plain local volume.
+  correct_option: a
+  explanation: Mountpoint is the host path of the data. You normally use the volume through containers and never touch it directly.
+- id: ats139-010-01-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Mount a named volume with --mount.
+  source_readings:
+  - sections/section-010/module-10/course-020-create-and-use-a-named-volume.md
+  prompt: Which option mounts the volume notes at /data, the same as -v notes:/data?
+  options:
+  - id: a
+    text: --mount notes:/data
+    explanation: --mount takes key=value fields split by commas, not the colon form of -v.
+  - id: b
+    text: --mount type=bind,source=notes,target=/data
+    explanation: type=bind needs an absolute host path, not a volume name.
+  - id: c
+    text: --mount type=volume,source=notes,target=/data
+    explanation: Correct. source is the volume name and target is the path in the container.
+  - id: d
+    text: --volume-mount notes,/data
+    explanation: There is no such option.
+  correct_option: c
+  explanation: --mount uses named fields. type=volume is the default, source (or src) names the volume, and target (or dst) is the container path.
+- id: ats139-010-01-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain what happens when a container mounts a volume that does not exist.
+  source_readings:
+  - sections/section-010/module-10/course-020-create-and-use-a-named-volume.md
+  prompt: You run docker run -v note:/data alpine:3.24.4 ls /data, but your data is in the volume notes. What happens?
+  options:
+  - id: a
+    text: Docker refuses to start the container because the volume does not exist.
+    explanation: Docker creates missing volumes for -v and for --mount type=volume.
+  - id: b
+    text: Docker mounts the closest matching volume, notes.
+    explanation: Docker never guesses names.
+  - id: c
+    text: Docker makes a bind mount of the folder note in the current directory.
+    explanation: Without a leading / the first field is a volume name, not a host path.
+  - id: d
+    text: Docker creates a new, empty volume called note, and the container sees an empty /data.
+    explanation: Correct. A missing volume is created on first use, so a typing mistake fails silently.
+  correct_option: d
+  explanation: Create volumes on purpose with docker volume create, and check docker volume ls when data seems to be missing.
+- id: ats139-010-01-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how an empty volume is filled from the image.
+  source_readings:
+  - sections/section-010/module-10/course-020-create-and-use-a-named-volume.md
+  prompt: A new, empty volume is mounted at /usr/share/nginx/html in an nginx container. What does the container see at that path?
+  options:
+  - id: a
+    text: nginx's default pages, because Docker first copies the image's files into the empty volume.
+    explanation: Correct. An empty volume is filled from the image at that path; a volume with data is mounted as it is.
+  - id: b
+    text: An empty folder, because the volume hides the image's files.
+    explanation: That is what happens with an empty bind mount, not an empty volume.
+  - id: c
+    text: An error, because the path already exists in the image.
+    explanation: Mounting over an existing path is allowed.
+  correct_option: a
+  explanation: Only an empty named volume gets the copy. A bind mount always hides what the image had at that path.
+- id: ats139-010-01-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Remove a volume that a container uses.
+  source_readings:
+  - sections/section-010/module-10/course-030-clean-up-volumes.md
+  prompt: docker volume rm notes fails with "volume is in use". docker ps shows no container using it. What is the most likely cause?
+  options:
+  - id: a
+    text: A stopped container still uses the volume; docker ps -a --filter volume=notes shows it.
+    explanation: Correct. Stopped containers count as users too. Remove that container first.
+  - id: b
+    text: The volume holds data, and Docker only removes empty volumes.
+    explanation: Docker removes volumes with data; it only refuses while a container uses them.
+  - id: c
+    text: Only root can remove volumes.
+    explanation: A member of the docker group can remove volumes.
+  - id: d
+    text: The volume must be pruned with docker volume prune instead.
+    explanation: prune skips volumes in use as well.
+  correct_option: a
+  explanation: Any container, running or stopped, that mounts the volume blocks its removal.
+- id: ats139-010-01-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Clean up unused volumes.
+  source_readings:
+  - sections/section-010/module-10/course-030-clean-up-volumes.md
+  prompt: Which command removes unused named volumes as well as unused anonymous volumes?
+  options:
+  - id: a
+    text: docker volume prune
+    explanation: By default it removes only anonymous volumes.
+  - id: b
+    text: docker rm -v
+    explanation: It removes a container and its anonymous volumes, never named volumes.
+  - id: c
+    text: docker system df
+    explanation: It shows disk usage and removes nothing.
+  - id: d
+    text: docker volume prune --all
+    explanation: Correct. Without --all, prune removes only unused anonymous volumes.
+  correct_option: d
+  explanation: docker volume prune --all deletes every volume no container uses, with all its data. List docker volume ls --filter dangling=true first.

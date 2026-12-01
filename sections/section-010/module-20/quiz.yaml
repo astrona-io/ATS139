@@ -1,0 +1,184 @@
+# Knowledge check for one module. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats139-010-02
+course_id: ATS139
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: section
+  id: section-010
+  title: Share Host Files With Bind Mounts
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats139-010-02-q01
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Mount a host folder with a bind mount.
+  source_readings:
+  - sections/section-010/module-20/course-010-mount-a-host-folder.md
+  prompt: You bind-mount /home/student/site at /usr/share/nginx/html in a running nginx container, then edit index.html on the host. What does the next request return?
+  options:
+  - id: a
+    text: The old page until the container is restarted.
+    explanation: No restart is needed. Both sides see the same files.
+  - id: b
+    text: The old page until the image is rebuilt.
+    explanation: The page is not in the image; it comes from the host folder.
+  - id: c
+    text: The edited page, because the container uses the same files as the host.
+    explanation: Correct. A bind mount is not a copy, so changes show up at once.
+  correct_option: c
+  explanation: Bind mounts share the very same files between host and container, which is why they are popular during development.
+- id: ats139-010-02-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell a bind mount from a volume in the -v option.
+  source_readings:
+  - sections/section-010/module-20/course-010-mount-a-host-folder.md
+  prompt: What does Docker make from -v site:/usr/share/nginx/html?
+  options:
+  - id: a
+    text: A bind mount of the folder site in the current directory.
+    explanation: A bind mount in -v needs an absolute path starting with /.
+  - id: b
+    text: A tmpfs mount called site.
+    explanation: tmpfs mounts use --tmpfs or --mount type=tmpfs.
+  - id: c
+    text: An error, because relative paths are not allowed.
+    explanation: It is not an error. It quietly creates or uses a volume.
+  - id: d
+    text: A named volume called site.
+    explanation: Correct. Without a leading /, the first field is a volume name.
+  correct_option: d
+  explanation: In -v, a name means a volume and a path starting with / means a bind mount.
+- id: ats139-010-02-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain what happens when a bind mount source does not exist.
+  source_readings:
+  - sections/section-010/module-20/course-010-mount-a-host-folder.md
+  prompt: The host folder /home/student/out does not exist. How do -v and --mount type=bind differ?
+  options:
+  - id: a
+    text: Both create the folder, owned by student.
+    explanation: --mount refuses a missing source, and -v creates the folder as root.
+  - id: b
+    text: Both fail with bind source path does not exist.
+    explanation: Only --mount fails; -v creates the folder.
+  - id: c
+    text: -v creates the folder, owned by root; --mount fails with bind source path does not exist.
+    explanation: Correct. That is why --mount is the safer choice for bind mounts.
+  - id: d
+    text: -v fails and --mount creates the folder.
+    explanation: It is the other way around.
+  correct_option: c
+  explanation: The Docker daemon runs as root, so a folder that -v creates belongs to root.
+- id: ats139-010-02-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how a bind mount covers the container path.
+  source_readings:
+  - sections/section-010/module-20/course-010-mount-a-host-folder.md
+  prompt: An empty host folder is bind-mounted at /usr/share/nginx/html. What does ls -A /usr/share/nginx/html print in the container?
+  options:
+  - id: a
+    text: nginx's default pages, copied from the image.
+    explanation: Only an empty named volume is filled from the image.
+  - id: b
+    text: nginx's default pages, merged with the host folder.
+    explanation: Mounts do not merge with the image's files.
+  - id: c
+    text: Nothing, because the bind mount hides the image's files at that path.
+    explanation: Correct. A bind mount is never filled from the image.
+  correct_option: c
+  explanation: A bind mount always covers the container path completely.
+- id: ats139-010-02-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Make a bind mount read-only.
+  source_readings:
+  - sections/section-010/module-20/course-020-make-a-mount-read-only.md
+  prompt: Which option mounts /home/student/site read-only at /site?
+  options:
+  - id: a
+    text: -v /home/student/site:/site:readonly
+    explanation: 'Docker answers invalid mode: readonly. In -v the option is ro.'
+  - id: b
+    text: -v /home/student/site:/site:ro
+    explanation: Correct. ro as the third field of -v makes the mount read-only.
+  - id: c
+    text: --mount type=bind,source=/home/student/site,target=/site,mode=ro
+    explanation: --mount uses readonly or ro as its own field, not mode=ro.
+  - id: d
+    text: --read-only -v /home/student/site:/site
+    explanation: --read-only makes the container's root file system read-only, not this mount.
+  correct_option: b
+  explanation: Use :ro with -v, and readonly (or ro) as a field of --mount.
+- id: ats139-010-02-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Check whether a mount is read-only.
+  source_readings:
+  - sections/section-010/module-20/course-020-make-a-mount-read-only.md
+  prompt: In docker inspect --format '{{json .Mounts}}', which field tells you that a mount is read-only, whichever option made it?
+  options:
+  - id: a
+    text: '"Mode": "ro"'
+    explanation: Mode is empty when --mount readonly made the mount.
+  - id: b
+    text: '"Propagation": "rprivate"'
+    explanation: Propagation is about sub-mounts, not about writes.
+  - id: c
+    text: '"Type": "readonly"'
+    explanation: Type is bind, volume or tmpfs.
+  - id: d
+    text: '"RW": false'
+    explanation: Correct. Mode is ro only for -v; RW is false for both -v :ro and --mount readonly.
+  correct_option: d
+  explanation: RW is the field to check. A read-only mount answers writes with Read-only file system.
+- id: ats139-010-02-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain the scope of a read-only mount.
+  source_readings:
+  - sections/section-010/module-20/course-020-make-a-mount-read-only.md
+  prompt: The volume notes is mounted with :ro in container a and without options in container b. What can each do?
+  options:
+  - id: a
+    text: Neither can write, because the volume is now read-only.
+    explanation: The volume is not read-only; only the mount in a is.
+  - id: b
+    text: a can only read notes; b can read and write it.
+    explanation: Correct. Read-only applies to one mount, not to the volume itself.
+  - id: c
+    text: Both can write, because :ro only works for bind mounts.
+    explanation: :ro works for volumes as well.
+  correct_option: b
+  explanation: The same volume or folder can be mounted read-only in one container and writable in another.
+- id: ats139-010-02-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose between a named volume, a bind mount and a tmpfs mount.
+  source_readings:
+  - sections/section-010/module-20/course-030-choose-the-right-mount.md
+  prompt: A PostgreSQL container must keep its database files across upgrades to new image versions. Nobody edits the files by hand. Which mount fits best?
+  options:
+  - id: a
+    text: A bind mount of a folder in a user's home.
+    explanation: It works, but it ties the container to that host's folder layout and to file owners there.
+  - id: b
+    text: A named volume.
+    explanation: Correct. Data a service owns belongs in a volume that Docker manages.
+  - id: c
+    text: A tmpfs mount.
+    explanation: tmpfs data is gone when the container stops.
+  - id: d
+    text: No mount; the writable layer is enough.
+    explanation: The writable layer is deleted with the container, which happens on every upgrade.
+  correct_option: b
+  explanation: Use volumes for data a service owns, bind mounts for files you share with the host, and tmpfs for scratch data that must stay in memory.

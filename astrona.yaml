@@ -1,0 +1,134 @@
+# Course manifest for ATS139 - Keeping Data (Docker Fundamentals, ATP026).
+#
+# Docker Fundamentals has no certification exam: the certification block
+# names the course (code DOCKER), as in the Tekton track, with no domain,
+# weight or exam key. The domain weight is in ATP026 path.yaml.
+training:
+  id: ATS139
+  title: 'Docker Fundamentals: Keeping Data'
+  description: 'Intermediate course material for the Keeping Data domain of Docker Fundamentals: why container
+    data disappears, named volumes, bind mounts, read-only mounts, and how to choose the right kind of
+    mount.
+
+    '
+  certification:
+    name: Docker Fundamentals
+    code: DOCKER
+    provider: Astrona
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Keeping Data
+  description: 'Why container data disappears, how named volumes keep it, and how to share host folders
+    with bind mounts and read-only mounts.
+
+    '
+  status: alpha
+  content:
+  - type: reading
+    title: Keeping Data
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: Keep Data In Named Volumes
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: Why Container Data Disappears
+    path: sections/section-010/module-10/course-010-why-container-data-disappears.md
+  - type: reading
+    title: Create And Use A Named Volume
+    path: sections/section-010/module-10/course-020-create-and-use-a-named-volume.md
+  - type: reading
+    title: Clean Up Volumes
+    path: sections/section-010/module-10/course-030-clean-up-volumes.md
+  - type: reading
+    title: Keep The Notes Of A Service In A Named Volume — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Keep The Notes Of A Service In A Named Volume
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: keeping-data
+    task_kind: build
+    learning_goals:
+    - Create and inspect a named volume
+    - Keep data in a volume across the removal of a container
+    - Mount a volume into a running container and remove an unused volume
+    resources:
+    - name: Volumes
+      url: https://docs.docker.com/engine/storage/volumes/
+    - name: docker volume
+      url: https://docs.docker.com/reference/cli/docker/volume/
+  - type: reading
+    title: Keep The Notes Of A Service In A Named Volume — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Keep Data In Named Volumes'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: reading
+    title: Share Host Files With Bind Mounts
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Mount A Host Folder
+    path: sections/section-010/module-20/course-010-mount-a-host-folder.md
+  - type: reading
+    title: Make A Mount Read-Only
+    path: sections/section-010/module-20/course-020-make-a-mount-read-only.md
+  - type: reading
+    title: Choose The Right Mount
+    path: sections/section-010/module-20/course-030-choose-the-right-mount.md
+  - type: reading
+    title: Serve A Site From The Host And Collect A Report — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Serve A Site From The Host And Collect A Report
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: keeping-data
+    task_kind: build
+    learning_goals:
+    - Serve host files from a container with a bind mount
+    - Make a bind mount read-only and check it with docker inspect
+    - Bring a file from a container back to the host through a writable bind mount
+    resources:
+    - name: Bind mounts
+      url: https://docs.docker.com/engine/storage/bind-mounts/
+    - name: Storage overview
+      url: https://docs.docker.com/engine/storage/
+  - type: reading
+    title: Serve A Site From The Host And Collect A Report — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Share Host Files With Bind Mounts'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 8
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 10
+    pass_score: 70
