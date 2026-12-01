@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">What each clean-up command removes</title>
+  <desc id="desc">docker rm removes only the container. docker rm -v and docker run --rm also remove its anonymous volumes. docker volume prune removes unused anonymous volumes. docker volume prune --all also removes unused named volumes. docker volume rm removes the named volumes you list, once no container uses them.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <text x="30" y="30" class="label">COMMAND</text>
+  <text x="430" y="30" class="label">REMOVES</text>
+  <rect x="20" y="44" width="380" height="32" rx="6" class="box"/>
+  <text x="34" y="65" class="code">docker rm web</text>
+  <rect x="420" y="44" width="400" height="32" rx="6" class="ok"/>
+  <text x="434" y="65">the container only; every volume stays</text>
+  <rect x="20" y="84" width="380" height="32" rx="6" class="box"/>
+  <text x="34" y="105" class="code">docker rm -v web, docker run --rm</text>
+  <rect x="420" y="84" width="400" height="32" rx="6" class="ask"/>
+  <text x="434" y="105">the container and its anonymous volumes</text>
+  <rect x="20" y="124" width="380" height="32" rx="6" class="box"/>
+  <text x="34" y="145" class="code">docker volume prune</text>
+  <rect x="420" y="124" width="400" height="32" rx="6" class="ask"/>
+  <text x="434" y="145">unused anonymous volumes</text>
+  <rect x="20" y="164" width="380" height="32" rx="6" class="box"/>
+  <text x="34" y="185" class="code">docker volume prune --all</text>
+  <rect x="420" y="164" width="400" height="32" rx="6" class="drop"/>
+  <text x="434" y="185">unused anonymous and named volumes</text>
+  <rect x="20" y="204" width="380" height="32" rx="6" class="box"/>
+  <text x="34" y="225" class="code">docker volume rm notes</text>
+  <rect x="420" y="204" width="400" height="32" rx="6" class="drop"/>
+  <text x="434" y="225">the named volume notes, if no container uses it</text>
+</svg>

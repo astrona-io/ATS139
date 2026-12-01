@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" width="840" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">A bind mount shares one folder between host and container</title>
+  <desc id="desc">On the host, the folder /home/student/site holds index.html. In the container web, the path /usr/share/nginx/html shows the same files. An edit on the host with echo shows up at once when curl asks nginx.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <rect x="20" y="30" width="360" height="200" rx="8" class="ask"/>
+  <text x="200" y="58" text-anchor="middle" class="strong">host</text>
+  <text x="200" y="100" text-anchor="middle" class="code">/home/student/site/</text>
+  <text x="200" y="126" text-anchor="middle" class="code">index.html</text>
+  <text x="200" y="180" text-anchor="middle">echo "&lt;h1&gt;Edited&lt;/h1&gt;" &gt; index.html</text>
+  <rect x="460" y="30" width="360" height="200" rx="8" class="blue"/>
+  <text x="640" y="58" text-anchor="middle" class="strong">container web (nginx)</text>
+  <text x="640" y="100" text-anchor="middle" class="code">/usr/share/nginx/html/</text>
+  <text x="640" y="126" text-anchor="middle" class="code">index.html</text>
+  <text x="640" y="180" text-anchor="middle" class="good">curl prints the edited page</text>
+  <path d="M320 113 H520" class="line"/>
+  <text x="420" y="104" text-anchor="middle" class="label">SAME FILES</text>
+  <text x="420" y="250" text-anchor="middle" class="label">--mount type=bind,source=/home/student/site,target=/usr/share/nginx/html</text>
+</svg>

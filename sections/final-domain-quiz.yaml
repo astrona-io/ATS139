@@ -1,0 +1,224 @@
+# Final domain knowledge check across all modules.
+schema_version: 1
+kind: question_bank
+id: ats139-final
+course_id: ATS139
+exam_code: DOCKER
+status: alpha
+provenance: Original practice material written for this course; Docker Fundamentals has no official exam.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats139-final-q01
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain why data written inside a container is lost when the container is removed.
+  source_readings:
+  - sections/section-010/module-10/course-010-why-container-data-disappears.md
+  prompt: A container writes /data.txt without any mount. You run docker rm on it and start a new container from the same image. Why is /data.txt missing?
+  options:
+  - id: a
+    text: Docker deletes every file in / when a container stops.
+    explanation: Stopping keeps the writable layer. Only removing the container deletes it.
+  - id: b
+    text: The image was changed by the first container.
+    explanation: Images are read-only. A container never changes its image.
+  - id: c
+    text: The new container needs docker start before files appear.
+    explanation: Starting does not bring back files from another container's layer.
+  - id: d
+    text: The file was in the removed container's writable layer, which was deleted with it.
+    explanation: Correct. Each container has its own writable layer, and docker rm deletes it.
+  correct_option: d
+  explanation: Files written outside a mount go into the container's own writable layer, which lives exactly as long as the container.
+- id: ats139-final-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Name the three kinds of mounts and where each keeps its data.
+  source_readings:
+  - sections/section-010/module-10/course-010-why-container-data-disappears.md
+  prompt: Which kind of mount keeps its data only in the host's memory?
+  options:
+  - id: a
+    text: A tmpfs mount.
+    explanation: Correct. A tmpfs mount never writes to disk, and its data is gone when the container stops.
+  - id: b
+    text: A named volume.
+    explanation: Volumes keep their data on disk in Docker's storage area.
+  - id: c
+    text: A bind mount.
+    explanation: A bind mount keeps data in a host folder on disk.
+  correct_option: a
+  explanation: Volumes live in Docker's storage area, bind mounts in a host folder you choose, and tmpfs mounts in memory.
+- id: ats139-final-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Inspect a named volume.
+  source_readings:
+  - sections/section-010/module-10/course-020-create-and-use-a-named-volume.md
+  prompt: Which field of docker volume inspect shows the folder on the host that holds the volume's data?
+  options:
+  - id: a
+    text: Mountpoint
+    explanation: Correct. With the local driver it is a folder under /var/lib/docker/volumes/.
+  - id: b
+    text: Driver
+    explanation: Driver names the volume driver, such as local.
+  - id: c
+    text: Scope
+    explanation: Scope says whether the volume is local or cluster-wide.
+  - id: d
+    text: Options
+    explanation: Options holds driver options, which are empty for a plain local volume.
+  correct_option: a
+  explanation: Mountpoint is the host path of the data. You normally use the volume through containers and never touch it directly.
+- id: ats139-final-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Mount a named volume with --mount.
+  source_readings:
+  - sections/section-010/module-10/course-020-create-and-use-a-named-volume.md
+  prompt: Which option mounts the volume notes at /data, the same as -v notes:/data?
+  options:
+  - id: a
+    text: --mount notes:/data
+    explanation: --mount takes key=value fields split by commas, not the colon form of -v.
+  - id: b
+    text: --mount type=bind,source=notes,target=/data
+    explanation: type=bind needs an absolute host path, not a volume name.
+  - id: c
+    text: --mount type=volume,source=notes,target=/data
+    explanation: Correct. source is the volume name and target is the path in the container.
+  - id: d
+    text: --volume-mount notes,/data
+    explanation: There is no such option.
+  correct_option: c
+  explanation: --mount uses named fields. type=volume is the default, source (or src) names the volume, and target (or dst) is the container path.
+- id: ats139-final-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain what happens when a container mounts a volume that does not exist.
+  source_readings:
+  - sections/section-010/module-10/course-020-create-and-use-a-named-volume.md
+  prompt: You run docker run -v note:/data alpine:3.24.4 ls /data, but your data is in the volume notes. What happens?
+  options:
+  - id: a
+    text: Docker refuses to start the container because the volume does not exist.
+    explanation: Docker creates missing volumes for -v and for --mount type=volume.
+  - id: b
+    text: Docker mounts the closest matching volume, notes.
+    explanation: Docker never guesses names.
+  - id: c
+    text: Docker makes a bind mount of the folder note in the current directory.
+    explanation: Without a leading / the first field is a volume name, not a host path.
+  - id: d
+    text: Docker creates a new, empty volume called note, and the container sees an empty /data.
+    explanation: Correct. A missing volume is created on first use, so a typing mistake fails silently.
+  correct_option: d
+  explanation: Create volumes on purpose with docker volume create, and check docker volume ls when data seems to be missing.
+- id: ats139-final-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Mount a host folder with a bind mount.
+  source_readings:
+  - sections/section-010/module-20/course-010-mount-a-host-folder.md
+  prompt: You bind-mount /home/student/site at /usr/share/nginx/html in a running nginx container, then edit index.html on the host. What does the next request return?
+  options:
+  - id: a
+    text: The old page until the container is restarted.
+    explanation: No restart is needed. Both sides see the same files.
+  - id: b
+    text: The old page until the image is rebuilt.
+    explanation: The page is not in the image; it comes from the host folder.
+  - id: c
+    text: The edited page, because the container uses the same files as the host.
+    explanation: Correct. A bind mount is not a copy, so changes show up at once.
+  correct_option: c
+  explanation: Bind mounts share the very same files between host and container, which is why they are popular during development.
+- id: ats139-final-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell a bind mount from a volume in the -v option.
+  source_readings:
+  - sections/section-010/module-20/course-010-mount-a-host-folder.md
+  prompt: What does Docker make from -v site:/usr/share/nginx/html?
+  options:
+  - id: a
+    text: A bind mount of the folder site in the current directory.
+    explanation: A bind mount in -v needs an absolute path starting with /.
+  - id: b
+    text: A tmpfs mount called site.
+    explanation: tmpfs mounts use --tmpfs or --mount type=tmpfs.
+  - id: c
+    text: An error, because relative paths are not allowed.
+    explanation: It is not an error. It quietly creates or uses a volume.
+  - id: d
+    text: A named volume called site.
+    explanation: Correct. Without a leading /, the first field is a volume name.
+  correct_option: d
+  explanation: In -v, a name means a volume and a path starting with / means a bind mount.
+- id: ats139-final-q08
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain what happens when a bind mount source does not exist.
+  source_readings:
+  - sections/section-010/module-20/course-010-mount-a-host-folder.md
+  prompt: The host folder /home/student/out does not exist. How do -v and --mount type=bind differ?
+  options:
+  - id: a
+    text: Both create the folder, owned by student.
+    explanation: --mount refuses a missing source, and -v creates the folder as root.
+  - id: b
+    text: Both fail with bind source path does not exist.
+    explanation: Only --mount fails; -v creates the folder.
+  - id: c
+    text: -v creates the folder, owned by root; --mount fails with bind source path does not exist.
+    explanation: Correct. That is why --mount is the safer choice for bind mounts.
+  - id: d
+    text: -v fails and --mount creates the folder.
+    explanation: It is the other way around.
+  correct_option: c
+  explanation: The Docker daemon runs as root, so a folder that -v creates belongs to root.
+- id: ats139-final-q09
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how a bind mount covers the container path.
+  source_readings:
+  - sections/section-010/module-20/course-010-mount-a-host-folder.md
+  prompt: An empty host folder is bind-mounted at /usr/share/nginx/html. What does ls -A /usr/share/nginx/html print in the container?
+  options:
+  - id: a
+    text: nginx's default pages, copied from the image.
+    explanation: Only an empty named volume is filled from the image.
+  - id: b
+    text: nginx's default pages, merged with the host folder.
+    explanation: Mounts do not merge with the image's files.
+  - id: c
+    text: Nothing, because the bind mount hides the image's files at that path.
+    explanation: Correct. A bind mount is never filled from the image.
+  correct_option: c
+  explanation: A bind mount always covers the container path completely.
+- id: ats139-final-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Make a bind mount read-only.
+  source_readings:
+  - sections/section-010/module-20/course-020-make-a-mount-read-only.md
+  prompt: Which option mounts /home/student/site read-only at /site?
+  options:
+  - id: a
+    text: -v /home/student/site:/site:readonly
+    explanation: 'Docker answers invalid mode: readonly. In -v the option is ro.'
+  - id: b
+    text: -v /home/student/site:/site:ro
+    explanation: Correct. ro as the third field of -v makes the mount read-only.
+  - id: c
+    text: --mount type=bind,source=/home/student/site,target=/site,mode=ro
+    explanation: --mount uses readonly or ro as its own field, not mode=ro.
+  - id: d
+    text: --read-only -v /home/student/site:/site
+    explanation: --read-only makes the container's root file system read-only, not this mount.
+  correct_option: b
+  explanation: Use :ro with -v, and readonly (or ro) as a field of --mount.

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 340" width="840" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">The writable layer and the three kinds of mounts</title>
+  <desc id="desc">A container has a read-only image and a thin writable layer that is deleted with the container. From outside, a volume in /var/lib/docker/volumes is mounted at /data, a host folder is bind-mounted at /app, and a tmpfs mount in memory is mounted at /tmp/cache.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; stroke-width: 1.5; }
+    .ask { fill: #fff7e0; stroke: #b7791f; stroke-width: 1.5; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; stroke-width: 1.5; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-width: 1.5; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <rect x="20" y="30" width="360" height="280" rx="8" class="blue"/>
+  <text x="200" y="56" text-anchor="middle" class="strong">container</text>
+  <rect x="40" y="76" width="320" height="44" rx="6" class="drop"/>
+  <text x="200" y="103" text-anchor="middle">writable layer: deleted with the container</text>
+  <rect x="40" y="132" width="320" height="44" rx="6" class="box"/>
+  <text x="200" y="159" text-anchor="middle">image layers (read-only)</text>
+  <text x="60" y="210" class="code">/data</text>
+  <text x="60" y="246" class="code">/app</text>
+  <text x="60" y="282" class="code">/tmp/cache</text>
+  <path d="M160 205 H500 M160 241 H500 M160 277 H500" class="line"/>
+  <rect x="500" y="186" width="320" height="38" rx="6" class="ok"/>
+  <text x="660" y="210" text-anchor="middle">volume: /var/lib/docker/volumes/</text>
+  <rect x="500" y="228" width="320" height="38" rx="6" class="ask"/>
+  <text x="660" y="252" text-anchor="middle">bind mount: a host folder you choose</text>
+  <rect x="500" y="270" width="320" height="38" rx="6" class="box"/>
+  <text x="660" y="294" text-anchor="middle">tmpfs: host memory, never on disk</text>
+  <text x="660" y="160" text-anchor="middle" class="label">OUTSIDE THE CONTAINER: KEPT</text>
+</svg>
